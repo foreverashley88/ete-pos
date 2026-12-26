@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ETE POS</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETE POS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#33452C">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));background:#33452C;color:#F6F1E4;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
+img{width:220px;max-width:70vw;height:auto}
+a.btn{display:inline-block;background:#F6F1E4;color:#33452C;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:12px;min-height:44px}
+.steps{max-width:340px;background:#ffffff14;border-radius:14px;padding:16px 18px;text-align:left;font-size:15px}
+.steps ol{margin:8px 0 0;padding-left:20px}
+.muted{opacity:.75;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img src="logo.png" alt="Eggsplore To Earth">
+<div id="go" hidden><p>Opening ETE POS…</p></div>
+<div id="home">
+  <a class="btn" id="open" href="https://claude.ai/artifact/VEeSjanYa87wrzNAcfYwYN">Open ETE POS</a>
+  <div class="steps">
+    <b>Put ETE POS on your iPhone home screen</b>
+    <ol>
+      <li>Tap the Share button in Safari.</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    </ol>
+    <p class="muted">The ETE logo is added with it. Sign in with your Claude account the first time you open it.</p>
+  </div>
+</div>
+<script>
+{
+  const APP = "https://claude.ai/artifact/VEeSjanYa87wrzNAcfYwYN";
+  const fromHome = navigator.standalone === true
+    || matchMedia("(display-mode: standalone)").matches
+    || new URLSearchParams(location.search).has("go");
+  if (fromHome) {
+    document.getElementById("home").hidden = true;
+    document.getElementById("go").hidden = false;
+    location.replace(APP);
+  }
+}
+</script>
+</body>
+</html>
